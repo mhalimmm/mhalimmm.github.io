@@ -22,99 +22,12 @@ const PROFIL = {
   cv: ""                          // unggah CV lalu tulis namanya, misal "cv.pdf"
 };
 
-/* Satu blok { ... } = satu proyek. Untuk menambah, salin satu blok beserta komanya.
-   foto: boleh lebih dari satu, misal ["rumah-1.jpg", "rumah-2.jpg"]. Foto pertama jadi sampul.
-   tahun: proyek otomatis dikelompokkan dan diurutkan menurut tahun ini. */
-const PROYEK = [
-  {
-    nama: "Lambung Mangkurat University Library",
-    tahun: "2022",
-    jenis: "University library",
-    lokasi: "Banjarbaru, South Kalimantan",
-    deskripsi: "An academic studio project for a university library where building performance leads the design. The scheme balances comfort in temperature, light and sound with safety, accessibility and energy efficiency, supported by environmental and building physics analysis.",
-    foto: ["library-1.jpg", "library-2.jpg", "library-3.jpg", "library-4.jpg", "library-5.jpg", "library-6.jpg", "library-7.jpg"]
-  },
-  {
-    nama: "Coffee Shop, Office & Warehouse",
-    tahun: "2022",
-    jenis: "Commercial",
-    lokasi: "Batulicin, South Kalimantan",
-    deskripsi: "A clean, minimalist tropical complex on a 3,700 m² site, designed with the Soba Studia team during my internship. After three design rounds, the client approved this version with exposed brick walls, a small private coffee shop for staff and a warehouse in the same material. The project then moved on to construction drawings for the building permit.",
-    foto: ["coffee-shop-1.jpg", "coffee-shop-2.jpg", "coffee-shop-3.jpg", "coffee-shop-4.jpg"]
-  },
-  {
-    nama: "Banjarmasin Fire Station",
-    tahun: "2022",
-    jenis: "Public facility",
-    lokasi: "Banjarmasin, South Kalimantan",
-    deskripsi: "An academic studio project responding to the need for coordinated fire services in Banjarmasin. Fire incident mapping led to three sites, including one focused on riverside settlements. The form draws on the five elements of Villa Savoye.",
-    foto: ["fire-station-1.jpg", "fire-station-2.jpg", "fire-station-3.jpg", "fire-station-4.jpg", "fire-station-5.jpg", "fire-station-6.jpg", "fire-station-7.jpg"]
-  },
-  {
-    nama: "Di(sets)ter",
-    tahun: "2022",
-    jenis: "Emergency shelter",
-    lokasi: "",
-    deskripsi: "A competition entry for a temporary post-disaster shelter. Its folding, origami-like structure ships in a 40 ft container and is designed to be assembled in about four hours. The shelter can also serve as communal, storage or health space.",
-    foto: ["disetster-1.jpg", "disetster-2.jpg", "disetster-3.jpg"]
-  },
-  {
-    nama: "South Kalimantan Governor's Official Residence",
-    tahun: "2023",
-    jenis: "Government residence",
-    lokasi: "Banjarbaru, South Kalimantan",
-    deskripsi: "A design proposal for the governor's new residence following the move of the provincial capital to Banjarbaru. The neo-vernacular concept adapts the form and philosophy of the Bubungan Tinggi house with contemporary materials. Designed as part of a team with Matra Sekta.",
-    foto: ["governor-1.jpg", "governor-2.jpg", "governor-3.jpg", "governor-4.jpg"]
-  },
-  {
-    nama: "Sector Fire Station",
-    tahun: "2023",
-    jenis: "Public facility",
-    lokasi: "Banjarmasin, South Kalimantan",
-    deskripsi: "My undergraduate thesis: a modular sector fire station that can be adapted to different sites across the districts of Banjarmasin. It combines the five elements of Villa Savoye, Le Modulor and the idea of the mass-production house.",
-    foto: ["fire-sector-1.jpg", "fire-sector-2.jpg", "fire-sector-3.jpg", "fire-sector-4.jpg", "fire-sector-5.jpg", "fire-sector-6.jpg", "fire-sector-7.jpg"]
-  },
-  {
-    nama: "Banjarmasin Public Service Mall",
-    tahun: "2023",
-    jenis: "Public interior",
-    lokasi: "Banjarmasin, South Kalimantan",
-    deskripsi: "Interior design for public areas, service booths, a meeting room and private offices, based on a traditional Banjar concept. Designed by a team of three.",
-    foto: ["public-service-1.jpg", "public-service-2.jpg", "public-service-3.jpg", "public-service-4.jpg", "public-service-5.jpg", "public-service-6.jpg", "public-service-7.jpg"]
-  },
-  {
-    nama: "Aulia House",
-    tahun: "2023",
-    jenis: "Residential",
-    lokasi: "Banjarbaru, South Kalimantan",
-    deskripsi: "A compact 45 m² Scandinavian-style house built with Syihab Persada Indonesia. I coordinated the design and supervised the work until completion. The main challenge was reusing an existing stone foundation, laid out for a larger house, within the client's budget.",
-    foto: ["aulia-house-1.jpg", "aulia-house-2.jpg", "aulia-house-3.jpg", "aulia-house-4.jpg", "aulia-house-5.jpg", "aulia-house-6.jpg"]
-  },
-  {
-    nama: "Head of Education Office Interior",
-    tahun: "2023",
-    jenis: "Office interior",
-    lokasi: "Banjarbaru, South Kalimantan",
-    deskripsi: "Freelance interior design for the office of the Head of the Banjarbaru City Education Office.",
-    foto: ["education-office-1.jpg", "education-office-2.jpg", "education-office-3.jpg", "education-office-4.jpg"]
-  },
-  {
-    nama: "Prosecutor's Office Service Area",
-    tahun: "2023",
-    jenis: "Office interior",
-    lokasi: "Banjarbaru, South Kalimantan",
-    deskripsi: "Freelance interior design for the service area and offices of the Banjarbaru prosecutor's office.",
-    foto: ["prosecutor-office-1.jpg", "prosecutor-office-2.jpg", "prosecutor-office-3.jpg", "prosecutor-office-4.jpg"]
-  },
-  {
-    nama: "Mess L Meeting Room",
-    tahun: "2023",
-    jenis: "Interior",
-    lokasi: "Banjarbaru, South Kalimantan",
-    deskripsi: "Freelance interior design for a meeting room.",
-    foto: ["mess-l-1.jpg", "mess-l-2.jpg", "mess-l-3.jpg", "mess-l-4.jpg"]
-  }
-];
+/* Daftar proyek ada di file projects.json dan diisi lewat halaman upload.html. */
+
+/* FOTOGRAFI (tombol "Photography"): tidak perlu menulis nama foto di sini.
+   Unggah foto lewat upload.html, foto masuk ke folder "photography" dan muncul otomatis.
+   Urutannya menurut nama file, dari yang terbesar/terbaru. */
+const FOTOGRAFI = { repositori: "mhalimmm/mhalimmm.github.io", folder: "photography" };
 /* ================== AKHIR BAGIAN YANG ANDA UBAH ================== */
 </script>
 
@@ -145,7 +58,9 @@ const PROYEK = [
   .saring button:hover { color:var(--tinta); }
   .saring button[aria-pressed=true] { color:var(--tinta); border-color:var(--tanda); }
   .tahun { border-top:1px solid var(--tinta); padding:14px 0 48px; }
-  .tahun h3 { font-size:24px; line-height:1.2; margin:0 0 14px; font-variant-numeric:tabular-nums; }
+  .judul-bagian { display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:14px; }
+  .badan > .unggah { display:inline-block; margin-bottom:20px; }
+  .tahun h3 { font-size:24px; line-height:1.2; margin:0; font-variant-numeric:tabular-nums; }
   .kisi { display:grid; grid-template-columns:1fr 1fr; gap:36px 24px; }
   .kartu { background:none; border:0; padding:0; text-align:left; display:block; width:100%; }
   .kartu:first-child, .kartu:last-child:nth-child(even) { grid-column:1/-1; }
@@ -154,6 +69,18 @@ const PROYEK = [
   .kartu:hover .nama { color:var(--tanda); }
   .nama { display:block; font-size:20px; font-weight:600; line-height:1.3; margin-top:12px; }
   .ket { display:block; color:var(--redup); }
+
+  .foto-kisi { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+  .foto-kisi button { border:0; padding:0; background:#fff; aspect-ratio:1; display:block; overflow:hidden; }
+  .foto-kisi button:focus-visible { outline-offset:-3px; }
+  .foto-kisi img { display:block; width:100%; height:100%; object-fit:contain; background:#fff; }
+  .foto-kisi button:hover img { opacity:.85; }
+  .semua { background:none; border:1px solid var(--tinta); padding:8px 16px; margin-top:16px; }
+  .semua:hover { background:var(--tinta); color:#fff; }
+  .pesan { color:var(--redup); margin:0; }
+  #lihat { width:min(1100px,96vw); background:#fff; }
+  #lihat img { display:block; width:100%; height:calc(92vh - 84px); object-fit:contain; background:#fff; }
+  .geser { display:flex; gap:8px; }
 
   dialog { border:0; padding:0; width:min(1000px,94vw); max-height:92vh; background:var(--kertas); color:var(--tinta); }
   dialog::backdrop { background:rgba(16,22,26,.75); }
@@ -183,6 +110,7 @@ const PROYEK = [
   </main>
 </div>
 <dialog id="detail" aria-labelledby="judul"></dialog>
+<dialog id="lihat" aria-label="Photo"></dialog>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -230,9 +158,21 @@ if (PROFIL.email) baris(dl, "Email", tautan("mailto:" + PROFIL.email, PROFIL.ema
 if (PROFIL.cv) baris(dl, "CV", tautan(PROFIL.cv, "Download CV"));
 p.append(dl);
 
-const TAHUN = [...new Set(PROYEK.map(k => String(k.tahun)))].sort();
+let PROYEK = [], TAHUN = [], pesanProyek = "Loading projects...";
+/* Tautan upload hanya tampil di browser pemilik, yaitu yang pernah masuk lewat upload.html */
+let PEMILIK = false;
+try { PEMILIK = localStorage.getItem("pemilik") === "1"; } catch {}
+function tautanUpload(teks, tujuan) { const a = tautan("upload.html#" + tujuan, teks); a.className = "unggah"; return a; }
+function judulBagian(teks, tujuan) {
+  const d = buat("div", "judul-bagian");
+  d.append(buat("h3", "", teks));
+  if (PEMILIK) d.append(tautanUpload("Upload", tujuan));
+  return d;
+}
 function tampil(pilih) {
+  pilihan = pilih;
   $("karya").replaceChildren();
+  if (!PROYEK.length && pilih !== "Photography") $("karya").append(buat("p", "pesan", pesanProyek));
   for (const th of TAHUN) {
     if (pilih !== "All" && th !== pilih) continue;
     const bagian = buat("section", "tahun"), kisi = buat("div", "kisi");
@@ -243,25 +183,94 @@ function tampil(pilih) {
       b.onclick = () => buka(k, i);
       kisi.append(b);
     });
-    bagian.append(buat("h3", "", th), kisi);
+    bagian.append(judulBagian(th, th), kisi);
     $("karya").append(bagian);
   }
+  if (pilih === "Photography" || (pilih === "All" && FOTO.length)) tampilFoto(pilih === "All");
   for (const t of $("saring").children) t.setAttribute("aria-pressed", t.textContent === pilih);
 }
+/* ---------- Fotografi: daftar foto dibaca otomatis dari folder di GitHub ---------- */
+let FOTO = [], pilihan = "All", statusFoto = "Loading photos...";
+function pasang(m, f) {
+  m.onerror = () => { m.onerror = null; m.src = f.cadangan; };   // foto baru yang belum selesai diproses GitHub Pages
+  m.src = f.src;
+}
+function tampilFoto(ringkas) {
+  const bagian = buat("section", "tahun"), kisi = buat("div", "foto-kisi");
+  bagian.append(judulBagian("Photography", "photography"));
+  FOTO.slice(0, ringkas ? 9 : undefined).forEach((f, i) => {
+    const b = buat("button"), m = buat("img");
+    b.setAttribute("aria-label", "Open photo " + (i + 1));
+    m.alt = ""; m.loading = "lazy"; pasang(m, f);
+    b.append(m); b.onclick = () => lihat(i);
+    kisi.append(b);
+  });
+  bagian.append(FOTO.length ? kisi : buat("p", "pesan", statusFoto));
+  if (ringkas && FOTO.length > 9) {
+    const b = buat("button", "semua", "View all " + FOTO.length + " photos");
+    b.onclick = () => { tampil("Photography"); scrollTo(0, $("karya").getBoundingClientRect().top + scrollY - 90); };
+    bagian.append(b);
+  }
+  $("karya").append(bagian);
+}
+function lihat(i) {
+  const d = $("lihat"), kepala = buat("div", "kepala"), geser = buat("div", "geser"), n = buat("span"), m = buat("img");
+  const ke = x => { i = (x + FOTO.length) % FOTO.length; m.alt = "Photo " + (i + 1); pasang(m, FOTO[i]); n.textContent = (i + 1) + " / " + FOTO.length; };
+  for (const [t, f] of [["Previous", () => ke(i - 1)], ["Next", () => ke(i + 1)], ["Close", () => d.close()]]) { const b = buat("button", "tutup", t); b.onclick = f; geser.append(b); }
+  d.onkeydown = e => { if (e.key === "ArrowLeft") ke(i - 1); if (e.key === "ArrowRight") ke(i + 1); };
+  d.onclick = e => { if (e.target === d) d.close(); };
+  kepala.append(n, geser); d.replaceChildren(kepala, m); ke(i);
+  if (!d.open) d.showModal();
+}
+async function muatFoto() {
+  const kunci = "daftar-foto";
+  let lama = null;
+  try { lama = JSON.parse(localStorage.getItem(kunci)); } catch {}
+  let isi = lama && lama.isi;
+  if (!lama || Date.now() - lama.waktu > 5 * 60 * 1000) {
+    try {
+      const j = await fetch("https://api.github.com/repos/" + FOTOGRAFI.repositori + "/contents/" + FOTOGRAFI.folder);
+      if (!j.ok && j.status !== 404) throw new Error(j.status);
+      isi = j.ok ? (await j.json()).filter(f => f.type === "file" && /\.(jpe?g|png|webp)$/i.test(f.name)).map(f => ({ nama: f.name, cadangan: f.download_url })) : [];
+      try { localStorage.setItem(kunci, JSON.stringify({ waktu: Date.now(), isi })); } catch {}
+    } catch { if (!isi) statusFoto = "Photos could not be loaded. Please try again later."; }
+  }
+  FOTO = (isi || []).map(f => ({ ...f, src: FOTOGRAFI.folder + "/" + encodeURIComponent(f.nama) }))
+    .sort((a, b) => b.nama.localeCompare(a.nama, "en", { numeric: true }));
+  if (isi && !FOTO.length) statusFoto = "Photos coming soon.";
+  if (pilihan === "All" || pilihan === "Photography") tampil(pilihan);
+}
+
 function buka(k, i) {
   const d = $("detail"), kepala = buat("div", "kepala"), badan = buat("div", "badan"), galeri = buat("div", "galeri"), h = buat("h2", "", k.nama), x = buat("button", "tutup", "Close"), r = buat("dl", "rinci");
   h.id = "judul"; x.onclick = () => d.close();
   kepala.append(h, x);
   for (const [l, v] of [["Location", k.lokasi], ["Building type", k.jenis], ["Year", k.tahun]]) baris(r, l, v);
   badan.append(r, buat("p", "deskripsi", k.deskripsi));
+  if (PEMILIK) badan.append(tautanUpload("Upload photos to this project", "proyek=" + encodeURIComponent(k.tahun + "|" + k.nama)));
   (k.foto.length ? k.foto : [""]).forEach(f => galeri.append(gambar(f, k.nama, i)));
   badan.append(galeri);
   d.replaceChildren(kepala, badan);
   d.showModal(); d.scrollTop = 0;
 }
 $("detail").onclick = e => { if (e.target === $("detail")) $("detail").close(); };
-["All", ...TAHUN].forEach(j => { const b = buat("button", "", j); b.onclick = () => tampil(j); $("saring").append(b); });
+function tombolSaring() {
+  $("saring").replaceChildren(...["All", ...TAHUN, "Photography"].map(j => { const b = buat("button", "", j); b.onclick = () => tampil(j); return b; }));
+}
+async function muatProyek() {
+  try {
+    const j = await fetch("projects.json", { cache: "no-cache" });
+    if (!j.ok) throw new Error(j.status);
+    PROYEK = await j.json();
+    TAHUN = [...new Set(PROYEK.map(k => String(k.tahun)))].sort();
+    pesanProyek = "Projects coming soon.";
+  } catch { pesanProyek = "Projects could not be loaded. Please try again later."; }
+  tombolSaring(); tampil(pilihan);
+}
+tombolSaring();
 tampil("All");
+muatProyek();
+muatFoto();
 </script>
 </body>
 </html>

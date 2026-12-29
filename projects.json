@@ -1,0 +1,158 @@
+[
+  {
+    "nama": "Lambung Mangkurat University Library",
+    "tahun": "2022",
+    "jenis": "University library",
+    "lokasi": "Banjarbaru, South Kalimantan",
+    "deskripsi": "An academic studio project for a university library where building performance leads the design. The scheme balances comfort in temperature, light and sound with safety, accessibility and energy efficiency, supported by environmental and building physics analysis.",
+    "foto": [
+      "library-1.jpg",
+      "library-2.jpg",
+      "library-3.jpg",
+      "library-4.jpg",
+      "library-5.jpg",
+      "library-6.jpg",
+      "library-7.jpg"
+    ]
+  },
+  {
+    "nama": "Coffee Shop, Office & Warehouse",
+    "tahun": "2022",
+    "jenis": "Commercial",
+    "lokasi": "Batulicin, South Kalimantan",
+    "deskripsi": "A clean, minimalist tropical complex on a 3,700 m² site, designed with the Soba Studia team during my internship. After three design rounds, the client approved this version with exposed brick walls, a small private coffee shop for staff and a warehouse in the same material. The project then moved on to construction drawings for the building permit.",
+    "foto": [
+      "coffee-shop-1.jpg",
+      "coffee-shop-2.jpg",
+      "coffee-shop-3.jpg",
+      "coffee-shop-4.jpg"
+    ]
+  },
+  {
+    "nama": "Banjarmasin Fire Station",
+    "tahun": "2022",
+    "jenis": "Public facility",
+    "lokasi": "Banjarmasin, South Kalimantan",
+    "deskripsi": "An academic studio project responding to the need for coordinated fire services in Banjarmasin. Fire incident mapping led to three sites, including one focused on riverside settlements. The form draws on the five elements of Villa Savoye.",
+    "foto": [
+      "fire-station-1.jpg",
+      "fire-station-2.jpg",
+      "fire-station-3.jpg",
+      "fire-station-4.jpg",
+      "fire-station-5.jpg",
+      "fire-station-6.jpg",
+      "fire-station-7.jpg"
+    ]
+  },
+  {
+    "nama": "Di(sets)ter",
+    "tahun": "2022",
+    "jenis": "Emergency shelter",
+    "lokasi": "",
+    "deskripsi": "A competition entry for a temporary post-disaster shelter. Its folding, origami-like structure ships in a 40 ft container and is designed to be assembled in about four hours. The shelter can also serve as communal, storage or health space.",
+    "foto": [
+      "disetster-1.jpg",
+      "disetster-2.jpg",
+      "disetster-3.jpg"
+    ]
+  },
+  {
+    "nama": "South Kalimantan Governor's Official Residence",
+    "tahun": "2023",
+    "jenis": "Government residence",
+    "lokasi": "Banjarbaru, South Kalimantan",
+    "deskripsi": "A design proposal for the governor's new residence following the move of the provincial capital to Banjarbaru. The neo-vernacular concept adapts the form and philosophy of the Bubungan Tinggi house with contemporary materials. Designed as part of a team with Matra Sekta.",
+    "foto": [
+      "governor-1.jpg",
+      "governor-2.jpg",
+      "governor-3.jpg",
+      "governor-4.jpg"
+    ]
+  },
+  {
+    "nama": "Sector Fire Station",
+    "tahun": "2023",
+    "jenis": "Public facility",
+    "lokasi": "Banjarmasin, South Kalimantan",
+    "deskripsi": "My undergraduate thesis: a modular sector fire station that can be adapted to different sites across the districts of Banjarmasin. It combines the five elements of Villa Savoye, Le Modulor and the idea of the mass-production house.",
+    "foto": [
+      "fire-sector-1.jpg",
+      "fire-sector-2.jpg",
+      "fire-sector-3.jpg",
+      "fire-sector-4.jpg",
+      "fire-sector-5.jpg",
+      "fire-sector-6.jpg",
+      "fire-sector-7.jpg"
+    ]
+  },
+  {
+    "nama": "Banjarmasin Public Service Mall",
+    "tahun": "2023",
+    "jenis": "Public interior",
+    "lokasi": "Banjarmasin, South Kalimantan",
+    "deskripsi": "Interior design for public areas, service booths, a meeting room and private offices, based on a traditional Banjar concept. Designed by a team of three.",
+    "foto": [
+      "public-service-1.jpg",
+      "public-service-2.jpg",
+      "public-service-3.jpg",
+      "public-service-4.jpg",
+      "public-service-5.jpg",
+      "public-service-6.jpg",
+      "public-service-7.jpg"
+    ]
+  },
+  {
+    "nama": "Aulia House",
+    "tahun": "2023",
+    "jenis": "Residential",
+    "lokasi": "Banjarbaru, South Kalimantan",
+    "deskripsi": "A compact 45 m² Scandinavian-style house built with Syihab Persada Indonesia. I coordinated the design and supervised the work until completion. The main challenge was reusing an existing stone foundation, laid out for a larger house, within the client's budget.",
+    "foto": [
+      "aulia-house-1.jpg",
+      "aulia-house-2.jpg",
+      "aulia-house-3.jpg",
+      "aulia-house-4.jpg",
+      "aulia-house-5.jpg",
+      "aulia-house-6.jpg"
+    ]
+  },
+  {
+    "nama": "Head of Education Office Interior",
+    "tahun": "2023",
+    "jenis": "Office interior",
+    "lokasi": "Banjarbaru, South Kalimantan",
+    "deskripsi": "Freelance interior design for the office of the Head of the Banjarbaru City Education Office.",
+    "foto": [
+      "education-office-1.jpg",
+      "education-office-2.jpg",
+      "education-office-3.jpg",
+      "education-office-4.jpg"
+    ]
+  },
+  {
+    "nama": "Prosecutor's Office Service Area",
+    "tahun": "2023",
+    "jenis": "Office interior",
+    "lokasi": "Banjarbaru, South Kalimantan",
+    "deskripsi": "Freelance interior design for the service area and offices of the Banjarbaru prosecutor's office.",
+    "foto": [
+      "prosecutor-office-1.jpg",
+      "prosecutor-office-2.jpg",
+      "prosecutor-office-3.jpg",
+      "prosecutor-office-4.jpg"
+    ]
+  },
+  {
+    "nama": "Mess L Meeting Room",
+    "tahun": "2023",
+    "jenis": "Interior",
+    "lokasi": "Banjarbaru, South Kalimantan",
+    "deskripsi": "Freelance interior design for a meeting room.",
+    "foto": [
+      "mess-l-1.jpg",
+      "mess-l-2.jpg",
+      "mess-l-3.jpg",
+      "mess-l-4.jpg"
+    ]
+  }
+]

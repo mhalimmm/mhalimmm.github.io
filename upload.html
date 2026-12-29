@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Upload | Portofolio Muhammad Halim</title>
+<style>
+  :root { --kertas:#f6f7f7; --gambar:#e6eaeb; --tinta:#1a2024; --redup:#566067; --garis:#b9c1c5; --tanda:#c23a18; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--kertas); color:var(--tinta); font:16px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  button, input, textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  :focus-visible { outline:3px solid var(--tanda); outline-offset:3px; }
+  a { color:var(--tanda); }
+  .isi { max-width:820px; margin:0 auto; padding:32px 20px 72px; }
+  .atas { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 24px; margin-bottom:24px; }
+  .atas nav { display:flex; gap:20px; align-items:baseline; }
+  h1 { font-size:32px; line-height:1.15; letter-spacing:-.02em; margin:0; }
+  h2 { font-size:24px; line-height:1.25; margin:0 0 8px; }
+  .teks { background:none; border:0; padding:0; color:var(--tanda); text-decoration:underline; }
+  .menu { display:flex; flex-wrap:wrap; gap:4px 20px; border-bottom:1px solid var(--tinta); margin-bottom:24px; }
+  .menu button { background:none; border:0; border-bottom:3px solid transparent; padding:8px 0; color:var(--redup); }
+  .menu button:hover { color:var(--tinta); }
+  .menu button[aria-pressed=true] { color:var(--tinta); border-color:var(--tanda); }
+  .proyek { display:grid; grid-template-columns:96px minmax(0,1fr) auto; gap:16px; align-items:center; border-bottom:1px solid var(--garis); padding:12px 0; }
+  .proyek img, .proyek .kosong { width:96px; height:72px; object-fit:cover; background:var(--gambar); display:block; }
+  .proyek b { display:block; font-weight:600; line-height:1.3; }
+  .redup { color:var(--redup); }
+  .utama, .kedua { border:1px solid var(--tinta); padding:9px 18px; }
+  .utama { background:var(--tinta); color:#fff; }
+  .kedua { background:none; }
+  .kedua:hover:not(:disabled) { background:var(--gambar); }
+  .baris { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+  label { display:block; margin:0 0 16px; }
+  label > span { display:block; margin-bottom:4px; }
+  input[type=text], input[type=password], textarea { width:100%; padding:10px 12px; border:1px solid var(--redup); background:#fff; border-radius:0; }
+  textarea { min-height:110px; resize:vertical; }
+  .centang { display:flex; gap:10px; align-items:baseline; }
+  .centang > span { margin:0; }
+  .jatuh { border:2px dashed var(--redup); padding:32px 20px; text-align:center; background:#fff; margin:16px 0; }
+  .jatuh.aktif { border-color:var(--tanda); }
+  .jatuh p { margin:0 0 12px; }
+  .pilihan { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; }
+  .pilihan figure { margin:0; }
+  .pilihan img { width:100%; aspect-ratio:1; object-fit:contain; background:#fff; border:1px solid var(--garis); display:block; }
+  #status { margin:20px 0; padding:12px 16px; border:1px solid var(--tinta); background:#fff; white-space:pre-line; }
+  #status.salah { border-color:var(--tanda); color:#9c2c10; }
+  ol { padding-left:22px; } li { margin-bottom:8px; }
+  @media (max-width:560px) {
+    .proyek { grid-template-columns:72px minmax(0,1fr); }
+    .proyek img, .proyek .kosong { width:72px; height:54px; }
+    .proyek button { grid-column:2; justify-self:start; }
+  }
+</style>
+</head>
+<body>
+<div class="isi">
+  <header class="atas">
+    <h1>Upload portofolio</h1>
+    <nav><a href="./">Lihat website</a><button class="teks" id="keluar" hidden>Keluar</button></nav>
+  </header>
+
+  <section id="masuk" hidden>
+    <h2>Hubungkan ke GitHub</h2>
+    <p>Cukup sekali di browser ini. Halaman ini memerlukan kunci akses (token) dari akun GitHub Anda supaya hanya Anda yang bisa mengunggah.</p>
+    <ol>
+      <li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Upload%20portofolio&amp;description=Kunci%20untuk%20halaman%20upload%20portofolio&amp;target_name=mhalimmm&amp;expires_in=366&amp;contents=write">Buka halaman pembuatan token GitHub</a>. Nama dan izinnya sudah terisi.</li>
+      <li>Di <b>Repository access</b>, pilih <b>Only select repositories</b>, lalu pilih <b>mhalimmm.github.io</b>.</li>
+      <li>Di <b>Permissions</b>, pastikan <b>Contents</b> tertulis <b>Read and write</b>.</li>
+      <li>Klik <b>Generate token</b>, salin tokennya, lalu tempel di bawah ini.</li>
+    </ol>
+    <form id="formMasuk">
+      <label><span>Token GitHub</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
+      <label class="centang"><input type="checkbox" id="ingat" checked><span>Ingat di browser ini. Hilangkan centang kalau memakai komputer bersama.</span></label>
+      <button class="utama">Hubungkan</button>
+    </form>
+    <p class="redup">Perlakukan token seperti kata sandi. Token hanya disimpan di browser ini dan hanya dikirim ke GitHub.</p>
+  </section>
+
+  <div id="kerja" hidden>
+    <div class="menu" id="menu"></div>
+    <section id="daftar"></section>
+    <section id="borang" hidden></section>
+  </div>
+  <div id="status" role="status" hidden></div>
+</div>
+
+<script>
+const REPO = "mhalimmm/mhalimmm.github.io", CABANG = "main", DATA = "projects.json", FOLDER_FOTO = "photography";
+const TAHUN_AWAL = 2022, SISI_MAKS = 2000, MUTU = 0.85, MAKS_FOTO = 40;
+
+const $ = id => document.getElementById(id);
+function buat(tag, kelas, isi) {
+  const e = document.createElement(tag);
+  if (kelas) e.className = kelas;
+  if (isi) e.textContent = isi;
+  return e;
+}
+function status(teks, salah) { $("status").hidden = !teks; $("status").textContent = teks || ""; $("status").classList.toggle("salah", !!salah); }
+
+/* ---------- Token ---------- */
+const simpan = {
+  baca() { try { return sessionStorage.getItem("token-upload") || localStorage.getItem("token-upload") || ""; } catch { return ""; } },
+  tulis(t, ingat) { this.hapus(); try { (ingat ? localStorage : sessionStorage).setItem("token-upload", t); if (ingat) localStorage.setItem("pemilik", "1"); } catch {} },
+  hapus() { try { sessionStorage.removeItem("token-upload"); localStorage.removeItem("token-upload"); localStorage.removeItem("pemilik"); } catch {} }
+};
+let token = "";
+
+/* ---------- GitHub ---------- */
+class Galat extends Error { constructor(pesan, kode) { super(pesan); this.kode = kode; } }
+async function api(jalur, metode, isi) {
+  let j;
+  try {
+    j = await fetch("https://api.github.com/repos/" + REPO + jalur, {
+      method: metode || "GET", cache: "no-store",
+      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
+      body: isi ? JSON.stringify(isi) : undefined
+    });
+  } catch { throw new Galat("Tidak bisa terhubung ke GitHub. Periksa koneksi internet, lalu coba lagi.", 0); }
+  if (j.ok) return j.json();
+  if (j.status === 401) throw new Galat("Token salah atau sudah kedaluwarsa. Klik Keluar, lalu buat token baru.", 401);
+  if (j.status === 429 || (j.status === 403 && (j.headers.get("retry-after") || j.headers.get("x-ratelimit-remaining") === "0"))) throw new Galat("GitHub sedang membatasi permintaan. Tunggu beberapa menit, lalu coba lagi.", 429);
+  if (j.status === 403 || j.status === 404) throw new Galat("Token ini belum punya izin. Pastikan repositori mhalimmm.github.io dipilih dan Contents bernilai Read and write.", j.status);
+  throw new Galat("GitHub menolak permintaan (kode " + j.status + "). Coba lagi sebentar lagi.", j.status);
+}
+const keB64 = byte => { let s = ""; for (let i = 0; i < byte.length; i += 32768) s += String.fromCharCode(...byte.subarray(i, i + 32768)); return btoa(s); };
+const dariB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
+
+/* Kondisi terbaru repositori: commit terakhir, daftar file, dan daftar proyek */
+async function kondisi() {
+  const kepala = (await api("/git/ref/heads/" + CABANG)).object.sha;
+  const pohon = (await api("/git/commits/" + kepala)).tree.sha;
+  const isi = (await api("/git/trees/" + pohon + "?recursive=1")).tree;
+  const berkas = isi.find(f => f.path === DATA);
+  if (!berkas) throw new Galat("File projects.json belum ada di GitHub. Unggah file itu dulu bersama index.html dan upload.html.", 0);
+  let proyek;
+  try { proyek = JSON.parse(dariB64((await api("/git/blobs/" + berkas.sha)).content)); }
+  catch (e) { if (e instanceof Galat) throw e; throw new Galat("Isi projects.json di GitHub rusak, jadi upload dihentikan supaya datanya tidak tertimpa.", 0); }
+  return { kepala, pohon, jalur: isi.map(f => f.path), proyek };
+}
+
+/* ---------- Foto: dikecilkan dan data lokasinya (EXIF) hilang karena digambar ulang ---------- */
+async function olah(file) {
+  let b;
+  try { b = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { throw new Galat("\"" + file.name + "\" tidak bisa dibaca. Pakai JPG, PNG, atau WebP. Foto HEIC dari iPhone perlu diubah ke JPG dulu.", 0); }
+  const s = Math.min(1, SISI_MAKS / Math.max(b.width, b.height)), k = document.createElement("canvas");
+  k.width = Math.max(1, Math.round(b.width * s)); k.height = Math.max(1, Math.round(b.height * s));
+  const c = k.getContext("2d");
+  c.fillStyle = "#fff"; c.fillRect(0, 0, k.width, k.height);
+  c.imageSmoothingQuality = "high"; c.drawImage(b, 0, 0, k.width, k.height); b.close();
+  const hasil = await new Promise(r => k.toBlob(r, "image/jpeg", MUTU));
+  if (!hasil) throw new Galat("\"" + file.name + "\" gagal diproses.", 0);
+  return hasil;
+}
+
+/* ---------- Penamaan ---------- */
+const slug = t => t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "project";
+function namaProyek(awalan, jumlah, jalur) {
+  let n = 0;
+  for (const p of jalur) if (p.startsWith(awalan + "-")) { const m = /^(\d+)\.\w+$/.exec(p.slice(awalan.length + 1)); if (m) n = Math.max(n, +m[1]); }
+  return Array.from({ length: jumlah }, (_, i) => awalan + "-" + (n + i + 1) + ".jpg");
+}
+function namaFoto(jumlah, w) {
+  const d = x => String(x).padStart(2, "0");
+  const cap = w.getFullYear() + d(w.getMonth() + 1) + d(w.getDate()) + "-" + d(w.getHours()) + d(w.getMinutes()) + d(w.getSeconds());
+  /* Website mengurutkan dari nama terbesar, jadi foto pertama diberi nomor terbesar */
+  return Array.from({ length: jumlah }, (_, i) => FOLDER_FOTO + "/" + cap + "-" + d(jumlah - i) + ".jpg");
+}
+const sama = (a, b) => String(a.tahun) === String(b.tahun) && a.nama.trim().toLowerCase() === b.nama.trim().toLowerCase();
+
+/* tujuan: { jenis:"photography" } | { jenis:"tambah", proyek } | { jenis:"baru", proyek } */
+async function kirim(files, tujuan, lapor) {
+  const blob = [];
+  for (let i = 0; i < files.length; i++) {
+    lapor("Mengunggah foto " + (i + 1) + " dari " + files.length + "...");
+    const byte = new Uint8Array(await (await olah(files[i])).arrayBuffer());
+    blob.push((await api("/git/blobs", "POST", { content: keB64(byte), encoding: "base64" })).sha);
+  }
+  lapor("Menyimpan ke website...");
+  const waktu = new Date();
+  for (let coba = 1; ; coba++) {
+    const k = await kondisi();
+    let nama, pesan, tree = [];
+    if (tujuan.jenis === "photography") {
+      nama = namaFoto(blob.length, waktu); pesan = "Tambah " + blob.length + " foto photography";
+    } else {
+      const lama = k.proyek.find(x => sama(x, tujuan.proyek));
+      let target = lama;
+      if (tujuan.jenis === "baru") {
+        if (lama) throw new Galat("Proyek dengan nama itu sudah ada di tahun " + lama.tahun + ".", 0);
+        target = { ...tujuan.proyek, foto: [] };
+        k.proyek.push(target);
+      } else if (!lama) throw new Galat("Proyek ini sudah tidak ada di GitHub. Muat ulang halaman.", 0);
+      const m = /^(.*)-\d+\.\w+$/.exec(target.foto[0] || "");
+      nama = namaProyek(m ? m[1] : slug(target.nama), blob.length, k.jalur);
+      target.foto.push(...nama);
+      tree.push({ path: DATA, mode: "100644", type: "blob", content: JSON.stringify(k.proyek, null, 2) + "\n" });
+      pesan = (tujuan.jenis === "baru" ? "Proyek baru: " : "Tambah foto: ") + target.nama;
+    }
+    tree.push(...nama.map((n, i) => ({ path: n, mode: "100644", type: "blob", sha: blob[i] })));
+    const pohon = await api("/git/trees", "POST", { base_tree: k.pohon, tree });
+    const commit = await api("/git/commits", "POST", { message: pesan, tree: pohon.sha, parents: [k.kepala] });
+    try { await api("/git/refs/heads/" + CABANG, "PATCH", { sha: commit.sha, force: false }); return k.proyek; }
+    catch (e) { if (e.kode === 0) throw Object.assign(new Galat("Koneksi terputus saat menyimpan. Fotonya mungkin sudah masuk, jadi muat ulang halaman ini dan periksa dulu sebelum mengulang.", 0), { ragu: true }); if ((e.kode !== 422 && e.kode !== 409) || coba === 3) throw e; }   // ada perubahan lain di saat yang sama: ulangi dari kondisi terbaru
+  }
+}
+
+/* ---------- Tampilan ---------- */
+let PROYEK = [], bagian = "", sibuk = false;
+function daftarTahun() {
+  const s = new Set(PROYEK.map(p => String(p.tahun)));
+  for (let t = TAHUN_AWAL; t <= Math.max(2026, new Date().getFullYear()); t++) s.add(String(t));
+  return [...s].sort();
+}
+function pilih(b) {
+  if (sibuk) return;
+  bagian = b; status("");
+  $("menu").replaceChildren(...[...daftarTahun(), "Photography"].map(t => {
+    const x = buat("button", "", t); x.setAttribute("aria-pressed", t === b); x.onclick = () => pilih(t); return x;
+  }));
+  if (b === "Photography") { $("daftar").hidden = true; return borang({ jenis: "photography" }); }
+  $("borang").hidden = true; $("daftar").hidden = false;
+  const isi = PROYEK.filter(p => String(p.tahun) === b).map(p => {
+    const d = buat("div", "proyek"), t = buat("div"), u = buat("button", "kedua", "Upload foto");
+    let g = buat("span", "kosong");
+    if (p.foto[0]) { g = buat("img"); g.src = p.foto[0]; g.alt = ""; g.loading = "lazy"; g.onerror = () => g.replaceWith(buat("span", "kosong")); }
+    t.append(buat("b", "", p.nama), buat("span", "redup", p.foto.length + " foto"));
+    u.setAttribute("aria-label", "Upload foto ke " + p.nama);
+    u.onclick = () => borang({ jenis: "tambah", proyek: p });
+    d.append(g, t, u); return d;
+  });
+  if (!isi.length) isi.push(buat("p", "redup", "Belum ada proyek di tahun " + b + ". Tahun ini muncul di website setelah proyek pertamanya diunggah."));
+  const baris = buat("div", "baris"), baru = buat("button", "utama", "Tambah proyek " + b);
+  baru.onclick = () => borang({ jenis: "baru", tahun: b });
+  baris.append(baru);
+  $("daftar").replaceChildren(...isi, baris);
+}
+function isian(label, wajib, luas) {
+  const l = buat("label"), i = buat(luas ? "textarea" : "input");
+  if (!luas) i.type = "text";
+  i.required = wajib;
+  l.append(buat("span", "", label + (wajib ? "" : " (boleh kosong)")), i);
+  return [l, i];
+}
+function borang(tujuan) {
+  if (sibuk) return;
+  status("");
+  const w = $("borang"), f = buat("form"), foto = [];
+  $("daftar").hidden = true; w.hidden = false;
+  const judul = { photography: "Upload ke Photography", tambah: tujuan.proyek && tujuan.proyek.nama, baru: "Proyek baru " + tujuan.tahun }[tujuan.jenis];
+  f.append(buat("h2", "", judul));
+  let kolom;
+  if (tujuan.jenis === "baru") {
+    f.append(buat("p", "redup", "Website Anda berbahasa Inggris, jadi sebaiknya isi dalam bahasa Inggris."));
+    kolom = { nama: isian("Nama proyek", true), jenis: isian("Tipe bangunan", true), lokasi: isian("Lokasi", false), deskripsi: isian("Deskripsi", true, true) };
+    for (const k in kolom) f.append(kolom[k][0]);
+  }
+  const jatuh = buat("div", "jatuh"), ambil = buat("input"), tombol = buat("button", "kedua", "Pilih foto"), kisi = buat("div", "pilihan");
+  ambil.type = "file"; ambil.multiple = true; ambil.accept = "image/jpeg,image/png,image/webp"; ambil.hidden = true; ambil.id = "ambil";
+  tombol.type = "button"; tombol.onclick = () => ambil.click();
+  jatuh.append(buat("p", "", "Seret foto ke sini, atau"), tombol, ambil);
+  const catatan = { photography: "Foto pertama yang Anda pilih tampil paling depan.", tambah: "Foto baru tampil setelah foto yang sudah ada.", baru: "Foto pertama menjadi sampul proyek." }[tujuan.jenis];
+  const unggah = buat("button", "utama", "Upload"), batal = buat("button", "kedua", "Kembali"), baris = buat("div", "baris");
+  batal.type = "button"; batal.onclick = () => pilih(bagian);
+  const segar = () => {
+    kisi.replaceChildren(...foto.map((x, i) => {
+      const g = buat("figure"), m = buat("img"), h = buat("button", "teks", "Hapus");
+      m.src = x.url; m.alt = x.file.name; h.type = "button"; h.disabled = sibuk;
+      h.setAttribute("aria-label", "Hapus " + x.file.name + " dari pilihan");
+      h.onclick = () => { URL.revokeObjectURL(x.url); foto.splice(i, 1); segar(); };
+      g.append(m, h); return g;
+    }));
+    unggah.disabled = sibuk || !foto.length; tombol.disabled = batal.disabled = sibuk;
+    unggah.textContent = foto.length ? "Upload " + foto.length + " foto" : "Upload";
+  };
+  const tambah = files => {
+    if (sibuk) return;
+    status("");
+    const gambar = [...files].filter(x => /^image\//.test(x.type) || /\.hei[cf]$/i.test(x.name));
+    if (gambar.length < files.length) status("Hanya file gambar yang bisa diunggah. File lain dilewati.", true);
+    for (const x of gambar) {
+      if (foto.length >= MAKS_FOTO) { status("Maksimal " + MAKS_FOTO + " foto sekali upload. Sisanya bisa diunggah setelah ini.", true); break; }
+      foto.push({ file: x, url: URL.createObjectURL(x) });
+    }
+    segar();
+  };
+  ambil.onchange = () => { tambah(ambil.files); ambil.value = ""; };
+  jatuh.ondragover = e => { e.preventDefault(); jatuh.classList.add("aktif"); };
+  jatuh.ondragleave = () => jatuh.classList.remove("aktif");
+  jatuh.ondrop = e => { e.preventDefault(); jatuh.classList.remove("aktif"); tambah(e.dataTransfer.files); };
+  baris.append(unggah);
+  if (tujuan.jenis !== "photography") baris.append(batal);
+  f.append(jatuh, buat("p", "redup", catatan + " Ukurannya dikecilkan dan data lokasi GPS dihapus otomatis."), kisi, baris);
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (sibuk || !foto.length) return;
+    const t = { ...tujuan };
+    if (kolom) {
+      t.proyek = { nama: "", tahun: tujuan.tahun };
+      for (const k in kolom) t.proyek[k] = kolom[k][1].value.trim();
+      if (!t.proyek.nama || !t.proyek.jenis || !t.proyek.deskripsi) return status("Isi nama proyek, tipe bangunan, dan deskripsi dulu.", true);
+      if (PROYEK.some(x => sama(x, t.proyek))) return status("Proyek dengan nama itu sudah ada di tahun " + tujuan.tahun + ".", true);
+    }
+    sibuk = true; segar();
+    const n = foto.length;
+    try {
+      PROYEK = await kirim(foto.map(x => x.file), t, status);
+      try { localStorage.removeItem("daftar-foto"); } catch {}
+      foto.forEach(x => URL.revokeObjectURL(x.url));
+      sibuk = false; pilih(bagian);
+      status(n + " foto berhasil diunggah. Website diperbarui dalam beberapa menit.");
+    } catch (x) {
+      sibuk = false; segar();
+      status((x instanceof Galat ? x.message : "Terjadi kesalahan: " + x.message) + (x.ragu ? "" : "\nBelum ada yang berubah di website."), true);
+    }
+  };
+  w.replaceChildren(f); segar();
+}
+/* File yang jatuh di luar kotak jangan sampai membuka halaman lain */
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => e.preventDefault());
+addEventListener("beforeunload", e => { if (sibuk) e.preventDefault(); });
+
+function bukaTujuan() {
+  let h = "";
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch {}
+  if (h === "photography") return pilih("Photography");
+  if (h.startsWith("proyek=")) {
+    const p = PROYEK.find(x => x.tahun + "|" + x.nama === h.slice(7));
+    if (p) { pilih(String(p.tahun)); return borang({ jenis: "tambah", proyek: p }); }
+  }
+  const t = daftarTahun();
+  pilih(t.includes(h) ? h : t[t.length - 1]);
+}
+async function mulai(t) {
+  token = t; status("Menghubungkan ke GitHub...");
+  PROYEK = (await kondisi()).proyek;
+  $("masuk").hidden = true; $("kerja").hidden = false; $("keluar").hidden = false;
+  bukaTujuan();
+}
+$("formMasuk").onsubmit = async e => {
+  e.preventDefault();
+  const t = $("token").value.trim();
+  if (!t) return status("Tempel tokennya dulu.", true);
+  try { await mulai(t); simpan.tulis(t, $("ingat").checked); $("token").value = ""; }
+  catch (x) { token = ""; status(x.message, true); }
+};
+$("keluar").onclick = () => { if (!sibuk) { simpan.hapus(); location.reload(); } };
+addEventListener("hashchange", () => { if (token && !sibuk) bukaTujuan(); });
+const tersimpan = simpan.baca();
+if (tersimpan) mulai(tersimpan).catch(x => { $("masuk").hidden = false; $("keluar").hidden = false; status(x.message, true); });
+else $("masuk").hidden = false;
+</script>
+</body>
+</html>
