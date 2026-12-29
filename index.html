@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Halim | Architecture Portfolio</title>
+<meta name="description" content="Profile and architecture portfolio of Muhammad Halim">
+
+<script>
+/* =====================================================================
+   BAGIAN YANG ANDA UBAH. Cukup ganti teks di antara tanda kutip "...".
+   Jangan hapus tanda kutip dan koma.
+   ===================================================================== */
+const PROFIL = {
+  nama: "Muhammad Halim",
+  profesi: "Civil Servant",
+  foto: "",                       // unggah foto lalu tulis namanya, misal "profil.jpg"
+  tentang: "[Write 2–3 sentences: your background, the building types you have worked on, and your design approach.]",
+  keahlian: ["[Skill 1]", "[Skill 2]", "[Skill 3]"],
+  lokasi: "[City]",
+  email: "email@example.com",
+  cv: ""                          // unggah CV lalu tulis namanya, misal "cv.pdf"
+};
+
+/* Satu blok { ... } = satu proyek. Untuk menambah, salin satu blok beserta komanya.
+   foto: boleh lebih dari satu, misal ["rumah-1.jpg", "rumah-2.jpg"]. Foto pertama jadi sampul. */
+const PROYEK = [
+  {
+    nama: "[Project name 1]",
+    jenis: "Residential",
+    tahun: "[Year]",
+    lokasi: "[Location]",
+    luas: "[Area] m²",
+    peran: "[Your role]",
+    status: "[Built / Concept]",
+    cerita: "[Describe the client's needs, the site, and the key design decisions.]",
+    foto: []
+  },
+  {
+    nama: "[Project name 2]",
+    jenis: "Public",
+    tahun: "[Year]",
+    lokasi: "[Location]",
+    luas: "[Area] m²",
+    peran: "[Your role]",
+    status: "[Built / Concept]",
+    cerita: "[Short story of project 2.]",
+    foto: []
+  },
+  {
+    nama: "[Project name 3]",
+    jenis: "Commercial",
+    tahun: "[Year]",
+    lokasi: "[Location]",
+    luas: "[Area] m²",
+    peran: "[Your role]",
+    status: "[Built / Concept]",
+    cerita: "[Short story of project 3.]",
+    foto: []
+  }
+];
+/* ================== AKHIR BAGIAN YANG ANDA UBAH ================== */
+</script>
+
+<style>
+  :root { --kertas:#f6f7f7; --gambar:#e6eaeb; --tinta:#1a2024; --redup:#566067; --garis:#b9c1c5; --tanda:#c23a18; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--kertas); color:var(--tinta); font:16px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  :focus-visible { outline:3px solid var(--tanda); outline-offset:3px; }
+  .lembar { display:grid; grid-template-columns:320px minmax(0,1fr); min-height:100vh; }
+
+  .profil { border-right:1px solid var(--tinta); padding:36px 32px; position:sticky; top:0; align-self:start; min-height:100vh; }
+  .potret { width:132px; height:165px; object-fit:cover; background:var(--gambar); display:grid; place-items:center; color:var(--redup); font-size:14px; margin-bottom:24px; }
+  h1 { font-size:42px; line-height:1.05; letter-spacing:-.03em; margin:0 0 8px; overflow-wrap:anywhere; }
+  .profesi { margin:0 0 20px; font-size:18px; color:var(--tanda); }
+  .tentang { margin:0 0 24px; }
+  .profil dl { margin:0; border-top:1px solid var(--tinta); }
+  .profil dl div { border-bottom:1px solid var(--garis); padding:10px 0; }
+  dt { font-size:14px; color:var(--redup); }
+  dd { margin:0; overflow-wrap:anywhere; }
+  a { color:var(--tanda); }
+
+  main { padding:36px 40px 64px; }
+  .atas { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:12px 24px; margin-bottom:24px; }
+  h2 { font-size:28px; line-height:1.2; margin:0; }
+  .saring { display:flex; flex-wrap:wrap; gap:4px 18px; }
+  .saring button { background:none; border:0; border-bottom:2px solid transparent; padding:6px 0; color:var(--redup); }
+  .saring button:hover { color:var(--tinta); }
+  .saring button[aria-pressed=true] { color:var(--tinta); border-color:var(--tanda); }
+  .karya { display:grid; grid-template-columns:1fr 1fr; gap:36px 24px; }
+  .kartu { background:none; border:0; padding:0; text-align:left; display:block; width:100%; }
+  .kartu:first-child { grid-column:1/-1; }
+  .sampul { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--gambar); }
+  .kartu:first-child .sampul { aspect-ratio:2/1; }
+  .kartu:hover .nama { color:var(--tanda); }
+  .nama { display:block; font-size:20px; font-weight:600; line-height:1.3; margin-top:12px; }
+  .ket { display:block; color:var(--redup); }
+
+  dialog { border:0; padding:0; width:min(1000px,94vw); max-height:92vh; background:var(--kertas); color:var(--tinta); }
+  dialog::backdrop { background:rgba(16,22,26,.75); }
+  .kepala { position:sticky; top:0; background:var(--kertas); display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 24px; border-bottom:1px solid var(--tinta); }
+  .tutup { background:var(--tinta); color:#fff; border:0; padding:8px 16px; flex:none; }
+  .badan { padding:24px; }
+  .badan .sampul { aspect-ratio:auto; margin-bottom:16px; }
+  .rinci { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px 24px; margin:0 0 20px; }
+  .cerita { max-width:65ch; margin:0 0 24px; white-space:pre-line; }
+
+  @media (max-width:900px) {
+    .lembar { grid-template-columns:1fr; }
+    .profil { position:static; min-height:0; border-right:0; border-bottom:1px solid var(--tinta); padding:28px 20px; }
+    main { padding:28px 20px 48px; }
+  }
+  @media (max-width:560px) { .karya { grid-template-columns:1fr; } .kartu:first-child .sampul { aspect-ratio:4/3; } }
+</style>
+</head>
+<body>
+<div class="lembar">
+  <aside class="profil" id="profil"></aside>
+  <main>
+    <div class="atas"><h2>Works</h2><div class="saring" id="saring"></div></div>
+    <div class="karya" id="karya"></div>
+  </main>
+</div>
+<dialog id="detail" aria-labelledby="judul"></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+function buat(tag, kelas, isi) {
+  const e = document.createElement(tag);
+  if (kelas) e.className = kelas;
+  if (isi) e.textContent = isi;
+  return e;
+}
+/* Gambar garis sederhana, tampil selama foto belum dipasang */
+const SKETSA = [
+  '<path d="M60 330H740M150 330V190H430V330M120 190H460L430 160H150ZM430 330V230H640V330M415 230H665M185 220H265V330M185 275H265M300 220H395V285H300ZM470 260H600V330M535 260V330"/>',
+  '<path d="M200 70H600V330H200ZM210 80H590V320H210ZM380 80V190M380 230V320M210 200H330M440 200H590M380 230A40 40 0 0 1 420 190M330 200A40 40 0 0 0 370 240M460 200V320"/>',
+  '<path d="M60 330H740M170 330V110H630V330M170 180H630M170 255H630M150 110L400 60L650 110M320 110V330M480 110V330M320 330L345 305H370L395 280H420L445 255H480"/>'
+];
+function gambar(src, alt, i) {
+  if (!src) return sketsa(i);
+  const m = buat("img", "sampul");
+  m.src = src; m.alt = alt; m.loading = "lazy";
+  m.onerror = () => m.replaceWith(sketsa(i));
+  return m;
+}
+function sketsa(i) {
+  const s = buat("span", "sampul");
+  s.innerHTML = '<svg viewBox="0 0 800 400" width="100%" height="100%" fill="none" stroke="#7b888f" stroke-width="2" aria-hidden="true">' + SKETSA[i % SKETSA.length] + '</svg>';
+  return s;
+}
+function baris(dl, label, isi) {
+  if (!isi) return;
+  const d = buat("div"), dd = buat("dd");
+  dd.append(isi);
+  d.append(buat("dt", "", label), dd);
+  dl.append(d);
+}
+function tautan(href, teks) { const a = buat("a", "", teks); a.href = href; return a; }
+
+const p = $("profil");
+if (PROFIL.foto) { const f = buat("img", "potret"); f.src = PROFIL.foto; f.alt = "Portrait of " + PROFIL.nama; p.append(f); }
+else p.append(buat("div", "potret", "Your photo"));
+p.append(buat("h1", "", PROFIL.nama), buat("p", "profesi", PROFIL.profesi), buat("p", "tentang", PROFIL.tentang));
+const dl = buat("dl");
+baris(dl, "Skills", PROFIL.keahlian.join(", "));
+baris(dl, "Location", PROFIL.lokasi);
+if (PROFIL.email) baris(dl, "Email", tautan("mailto:" + PROFIL.email, PROFIL.email));
+if (PROFIL.cv) baris(dl, "CV", tautan(PROFIL.cv, "Download CV"));
+p.append(dl);
+
+function tampil(jenis) {
+  $("karya").replaceChildren();
+  PROYEK.forEach((k, i) => {
+    if (jenis !== "All" && k.jenis !== jenis) return;
+    const b = buat("button", "kartu");
+    b.append(gambar(k.foto[0], k.nama, i), buat("span", "nama", k.nama), buat("span", "ket", [k.jenis, k.lokasi, k.tahun].filter(Boolean).join(", ")));
+    b.onclick = () => buka(k, i);
+    $("karya").append(b);
+  });
+  for (const t of $("saring").children) t.setAttribute("aria-pressed", t.textContent === jenis);
+}
+function buka(k, i) {
+  const d = $("detail"), kepala = buat("div", "kepala"), badan = buat("div", "badan"), h = buat("h2", "", k.nama), x = buat("button", "tutup", "Close"), r = buat("dl", "rinci");
+  h.id = "judul"; x.onclick = () => d.close();
+  kepala.append(h, x);
+  for (const [l, v] of [["Type", k.jenis], ["Location", k.lokasi], ["Year", k.tahun], ["Area", k.luas], ["Role", k.peran], ["Status", k.status]]) baris(r, l, v);
+  badan.append(r, buat("p", "cerita", k.cerita));
+  (k.foto.length ? k.foto : [""]).forEach(f => badan.append(gambar(f, k.nama, i)));
+  d.replaceChildren(kepala, badan);
+  d.showModal(); d.scrollTop = 0;
+}
+$("detail").onclick = e => { if (e.target === $("detail")) $("detail").close(); };
+["All", ...new Set(PROYEK.map(k => k.jenis))].forEach(j => { const b = buat("button", "", j); b.onclick = () => tampil(j); $("saring").append(b); });
+tampil("All");
+</script>
+</body>
+</html>
